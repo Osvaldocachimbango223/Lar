@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rail Link – Corredor do Lobito</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--tx:#18202b;--mut:#64707f;--pri:#0f3d5e;--acc:#e07b00;--bd:#d9dfe6;--ok:#23844d;--bad:#c0392b;--wa:#b7791f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#1a2029;--tx:#e8ecf0;--mut:#93a0b0;--pri:#7fb8e6;--acc:#ffa133;--bd:#2b3441;--ok:#5cc98a;--bad:#ef8579;--wa:#e8b04a}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#1a2029;--tx:#e8ecf0;--mut:#93a0b0;--pri:#7fb8e6;--acc:#ffa133;--bd:#2b3441;--ok:#5cc98a;--bad:#ef8579;--wa:#e8b04a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px;background:var(--pri);color:var(--bg)}
+.hb{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}.hb select{width:auto;flex:1;min-width:150px;padding:7px;font-size:13.5px}.hb button{padding:7px 10px;border-radius:9px;border:1px solid var(--bg);background:transparent;color:var(--bg);font-size:13px;cursor:pointer}.hb button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+#bn{margin:0 0 12px}#bn .card{border:2px solid var(--acc);margin-bottom:8px}
+#ts{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--pri);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:20;display:none;font-weight:600}
+.bd{background:var(--bad);color:#fff;border-radius:20px;padding:0 7px;font-size:12px;margin-left:4px}
+small.st2{font-size:11.5px;opacity:.85}
+header h1{margin:0;font-size:21px;letter-spacing:.5px}
+header h1 span{color:var(--acc)}
+header p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+nav{display:flex;gap:6px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;overflow-x:auto}
+nav button{flex:1;min-width:84px;padding:10px 6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pri);color:var(--bg);border-color:var(--pri);font-weight:600}
+main{padding:4px 12px 40px;max-width:900px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:26px;color:var(--pri)}.kpi span{color:var(--mut);font-size:12.5px}
+h2{font-size:16px;margin:0 0 10px;color:var(--pri)}
+label{font-size:12.5px;color:var(--mut);display:block;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:10px 14px;border:0;border-radius:10px;background:var(--pri);color:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.btn.ok{background:var(--ok);color:#fff}.btn.no{background:var(--bad);color:#fff}.btn.s{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn.sm{padding:7px 10px;font-size:13px}
+.it{border-top:1px solid var(--bd);padding:11px 0}.it:first-of-type{border:0}
+.it .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.it small{color:var(--mut);display:block}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.g{color:var(--ok)}.r{color:var(--bad)}.y{color:var(--wa)}.b{color:var(--pri)}
+.acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.sec{display:none}.sec.on{display:block}
+.route{font-weight:600}
+.empty{color:var(--mut);margin:0}
+details summary{cursor:pointer;font-weight:600;color:var(--pri)}
+.btn.sm{min-height:40px}
+.btn:focus-visible,nav button:focus-visible,.hb button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+.auth{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--bg);z-index:30;padding:16px;overflow:auto}
+.auth .card{width:100%;max-width:380px;margin:0}
+body.locked main,body.locked nav{display:none}
+body.locked .hb{display:none}
+#who{flex:1;min-width:150px;font-size:13.5px;font-weight:600}
+</style>
+</head>
+<body>
+<noscript>Esta aplicação precisa de JavaScript activo.</noscript>
+<div id="auth" class="auth" role="dialog" aria-modal="true" aria-label="Autenticação"><div class="card" id="authbox"></div></div>
+<header><h1>RAIL <span>LINK</span></h1><p>Gestão de operações ferroviárias · Corredor do Lobito</p>
+<div class="hb"><span id="who"></span><button id="snd">🔕 Activar som</button><button id="pw">Senha</button><button id="out">Sair</button></div>
+<small class="st2" id="stt"></small></header>
+<nav>
+<button data-t="pn" class="on">Painel</button>
+<button data-t="tr">Comboios</button>
+<button data-t="av">Avanço</button>
+<button data-t="cz">Cruzamentos</button>
+<button data-t="al">Alertas<span id="bdg"></span></button>
+<button data-t="us" id="navus" hidden>Utilizadores</button>
+</nav>
+<main>
+<div id="bn" aria-live="assertive"></div>
+<section id="pn" class="sec on">
+<div class="grid" id="kp"></div>
+<div class="card" style="margin-top:12px"><h2>Comboios em marcha</h2><div id="mar"></div></div>
+<div class="card"><h2>Pedidos de avanço pendentes</h2><div id="pen"></div></div>
+<div class="card"><h2>Próximos cruzamentos</h2><div id="prx"></div></div>
+</section>
+<section id="tr" class="sec">
+<div class="card" id="ft"><details id="nt"><summary>+ Novo comboio</summary>
+<label for="tn">N.º do comboio</label><input id="tn" placeholder="Ex.: M-102">
+<div class="row"><div><label for="tt">Tipo</label><select id="tt"><option>Minério</option><option>Carga geral</option><option>Contentores</option><option>Passageiros</option></select></div><div></div></div>
+<div class="row"><div><label for="to">Origem</label><select class="st" id="to"></select></div><div><label for="td">Destino</label><select class="st" id="td"></select></div></div>
+<div class="row"><div><label for="tp">Partida prevista</label><input type="datetime-local" id="tp"></div><div><label for="tc">Chegada prevista</label><input type="datetime-local" id="tc"></div></div>
+<p><button class="btn" id="addT">Registar comboio</button></p></details></div>
+<div class="card"><h2>Horários de partida e chegada</h2><div id="lt"></div></div>
+</section>
+<section id="av" class="sec">
+<div class="card"><h2>Novo pedido de avanço</h2>
+<label for="at">Comboio</label><select class="tl" id="at"></select>
+<div class="row"><div><label for="af">Da estação</label><select class="st" id="af"></select></div><div><label for="ap">Para a estação</label><select class="st" id="ap"></select></div></div>
+<label for="ar">Estação a quem se pede o avanço (recebe o toque)</label><select class="st" id="ar"></select>
+<label for="ah">Hora pretendida</label><input type="datetime-local" id="ah">
+<label for="ao">Observações</label><input id="ao" placeholder="Opcional">
+<p><button class="btn" id="addA">Enviar pedido</button></p></div>
+<div class="card"><h2>Pedidos</h2><div id="la"></div></div>
+</section>
+<section id="cz" class="sec">
+<div class="card" id="fc"><h2>Novo cruzamento</h2>
+<div class="row"><div><label for="ca">Comboio A</label><select class="tl" id="ca"></select></div><div><label for="cb">Comboio B</label><select class="tl" id="cb"></select></div></div>
+<div class="row"><div><label for="ce">Estação / desvio</label><select class="st" id="ce"></select></div><div><label for="ch">Hora prevista</label><input type="datetime-local" id="ch"></div></div>
+<label for="cp">Comboio com prioridade (passa primeiro)</label><select id="cp"><option value="A">Comboio A</option><option value="B">Comboio B</option></select>
+<p><button class="btn" id="addC">Registar cruzamento</button></p></div>
+<div class="card"><h2>Cruzamentos</h2><div id="lc"></div></div>
+</section>
+<section id="al" class="sec"><div class="card"><h2 id="alh">Alertas</h2><div id="lal"></div></div></section>
+<section id="us" class="sec">
+<div class="card"><h2>Novo utilizador</h2>
+<label for="uu">Utilizador</label><input id="uu" autocomplete="off" autocapitalize="none" placeholder="Ex.: ganda.chefe">
+<label for="un">Nome completo</label><input id="un" autocomplete="off">
+<div class="row"><div><label for="up">Perfil</label><select id="up"><option value="estacao">Estação</option><option value="cco">CCO</option><option value="admin">Administrador</option></select></div><div id="uew"><label for="ue">Estação</label><select class="st" id="ue"></select></div></div>
+<label for="uw">Senha temporária (vazio = gerar automaticamente)</label><input id="uw" autocomplete="off">
+<p><button class="btn" id="addU">Criar utilizador</button></p></div>
+<div class="card"><h2>Utilizadores</h2><div id="lu_list"></div></div>
+</section>
+</main>
+<div id="ts" role="status" aria-live="polite"></div>
+<script>
+/* LAR TRACK (Rail Link) — configuração e estado global */
+var APP="Rail Link";
+var EST=["Lobito","Catumbela","Benguela","Cubal","Ganda","Caála","Huambo","Kuito","Munhango","Luena","Luau"],CCO="CCO";
+var KEY="raillink_v2",CID=Math.random().toString(36).slice(2),START=Date.now(),DB=null,CHECKED=false,rd={};
+var S={trains:{},requests:{},crossings:{},alerts:{}};
+var MAX_ALERTS=200;
+/* false = só localStorage (GitHub Pages, file://, servidor local). true = tenta a db partilhada do Claude (só existe em Artifact publicado). */
+var USE_SHARED=false;
+var R=CCO; /* posto actual: CCO ou nome da estação — definido pelo utilizador autenticado (ver gate() em authui.js) */
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — funções utilitárias */
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(s){if(!s)return "—";var d=new Date(s);if(isNaN(d))return "—";return d.toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})}
+function nowLocal(){var d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)}
+function vals(c){return Object.keys(S[c]).map(function(k){return S[c][k]})}
+function uid(p){return p+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,4)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsSave(){lsSet(KEY,JSON.stringify(S))}
+function toast(m){var t=$("ts");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},5000)}
+function warn(m){toast("⚠ "+m)}
+/* Confirmação dentro da página (alert/confirm não funcionam em Artifacts publicados):
+   1.º toque arma o botão ("Confirmar?"), 2.º toque nos 4 s seguintes executa. */
+var ARM=null;
+function armed(key){return !!ARM&&ARM.key===key&&Date.now()<ARM.until}
+function confirmar(key,fn){
+  if(armed(key)){ARM=null;fn();return}
+  ARM={key:key,until:Date.now()+4000};render();
+  setTimeout(function(){if(ARM&&ARM.key===key&&Date.now()>=ARM.until){ARM=null;render()}},4100)}
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — autenticação: adaptador local (Auth) + permissões (PERMS).
+   AVISO: hoje tudo vive no localStorage do navegador. Isto separa utilizadores e impede erros
+   de operação, mas NÃO é segurança real (quem abrir as ferramentas de programador contorna-o).
+   Para segurança a sério, troque o adaptador por uma API com MySQL e repita as permissões no
+   servidor (ver docs/AUTH.md). Todos os métodos de Auth devolvem Promise, como a futura API. */
+var AUTH_USERS="raillink_users_v1",AUTH_SESSION="raillink_session_v1",AUTH_FAILS="raillink_fails_v1";
+var SESSION_MS=8*3600*1000,PBKDF2_ITER=150000,MAX_FAILS=5,LOCK_MS=60000,PW_MIN=8;
+var PERFIS={admin:"Administrador",cco:"CCO",estacao:"Estação"};
+var ME=null,NOPERM="Sem permissão para esta acção.";
+
+/* Quem pode fazer o quê. Valores por defeito sugeridos — ajuste aqui (e depois no servidor). */
+var PERMS={
+  users:function(u){return u.perfil=="admin"},
+  addTrain:function(u){return u.perfil!="estacao"},
+  delTrain:function(u){return u.perfil!="estacao"},
+  /* partida regista-se na estação de origem, chegada na de destino; CCO e admin em qualquer uma */
+  reg:function(u,t,k){return u.perfil!="estacao"||(!!t&&u.posto==(k=="pr"?t.o:t.d))},
+  addAvanco:function(u){return true},
+  /* só a estação a quem se pede decide (o admin pode substituí-la); o CCO acompanha mas não decide */
+  decide:function(u,r){return u.perfil=="admin"||(u.perfil=="estacao"&&!!r&&u.posto==r.r)},
+  ack:function(u,a){return u.perfil=="estacao"&&!!a&&u.posto==a.para},
+  addCruz:function(u){return u.perfil!="estacao"},
+  cruz:function(u){return u.perfil!="estacao"},
+  delCruz:function(u){return u.perfil!="estacao"}
+};
+function can(p,a,b){return !!ME&&!!PERMS[p]&&PERMS[p](ME,a,b)}
+function need(p){if(!can(p))throw new Error(NOPERM)}
+
+/* --- armazenamento e criptografia --- */
+function jget(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function b64(buf){var a=new Uint8Array(buf),s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a}
+async function pbkdf2(pw,salt,iter){
+  if(!window.crypto||!crypto.subtle)throw new Error("Este navegador/ligação não suporta criptografia segura (use HTTPS ou localhost).");
+  var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  return b64(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:iter},k,256))}
+function eq(a,b){if(a.length!==b.length)return false;var d=0;for(var i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
+function tempPw(){var al="abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789",b=rnd(10),s="";for(var i=0;i<10;i++)s+=al.charAt(b[i]%al.length);return s}
+
+/* --- utilizadores --- */
+function users(){return jget(AUTH_USERS,[])}
+function saveUsers(L){if(!jset(AUTH_USERS,L))throw new Error("Não foi possível guardar (armazenamento bloqueado ou cheio).")}
+function pub(u){return{id:u.id,username:u.username,nome:u.nome,perfil:u.perfil,posto:u.posto||"",ativo:u.ativo!==false,must_change:!!u.must_change}}
+function find(L,id){return L.filter(function(u){return u.id==id})[0]}
+function normUser(s){return String(s||"").trim().toLowerCase()}
+function checkPw(p){if(!p||p.length<PW_MIN)throw new Error("A senha deve ter pelo menos "+PW_MIN+" caracteres.")}
+function validar(o,L){
+  if(!/^[a-z0-9._-]{3,30}$/.test(o.username))throw new Error("Utilizador: 3 a 30 caracteres (minúsculas, números, . _ -).");
+  if(L.some(function(u){return u.username===o.username}))throw new Error("Esse nome de utilizador já existe.");
+  if(!o.nome||o.nome.length>80)throw new Error("Indique o nome (até 80 caracteres).");
+  if(!PERFIS[o.perfil])throw new Error("Perfil inválido.");
+  if(o.perfil=="estacao"&&EST.indexOf(o.posto)<0)throw new Error("Escolha a estação.");
+  checkPw(o.senha)}
+async function mkUser(o,must){var salt=rnd(16);
+  return{id:uid("u"),username:o.username,nome:o.nome,perfil:o.perfil,posto:o.perfil=="estacao"?o.posto:"",salt:b64(salt),iter:PBKDF2_ITER,hash:await pbkdf2(o.senha,salt,PBKDF2_ITER),ativo:true,must_change:!!must,criado:Date.now()}}
+
+/* --- sessão e limite de tentativas --- */
+function startSession(u){jset(AUTH_SESSION,{uid:u.id,exp:Date.now()+SESSION_MS,tok:b64(rnd(16))})}
+function sessionUser(){var s=jget(AUTH_SESSION,null);if(!s||s.exp<Date.now())return null;var u=find(users(),s.uid);return u&&u.ativo!==false?u:null}
+function lockLeft(n){var f=jget(AUTH_FAILS,{})[n];return f&&f.until>Date.now()?Math.ceil((f.until-Date.now())/1000):0}
+function failed(n){var F=jget(AUTH_FAILS,{}),f=F[n]||{n:0,until:0};f.n++;if(f.n>=MAX_FAILS){f.until=Date.now()+LOCK_MS;f.n=0}F[n]=f;jset(AUTH_FAILS,F)}
+function clearFails(n){var F=jget(AUTH_FAILS,{});delete F[n];jset(AUTH_FAILS,F)}
+
+var Auth={
+  async init(){var u=sessionUser();ME=u?pub(u):null;return ME},
+  async needsSetup(){return users().length==0},
+  async setup(o){
+    if(users().length)throw new Error("A configuração inicial já foi feita.");
+    o={username:normUser(o.username),nome:String(o.nome||"").trim(),perfil:"admin",posto:"",senha:o.senha};validar(o,[]);
+    var u=await mkUser(o,false);saveUsers([u]);startSession(u);ME=pub(u);return ME},
+  async login(name,senha){
+    name=normUser(name);var w=lockLeft(name);
+    if(w)throw new Error("Demasiadas tentativas. Tente novamente em "+w+" s.");
+    var u=users().filter(function(x){return x.username==name})[0];
+    /* faz sempre o mesmo trabalho, exista ou não o utilizador */
+    var h=await pbkdf2(senha||"",u?unb64(u.salt):rnd(16),u?u.iter:PBKDF2_ITER);
+    if(!u||u.ativo===false||!eq(h,u.hash)){failed(name);throw new Error("Utilizador ou senha incorrectos.")}
+    clearFails(name);startSession(u);ME=pub(u);return ME},
+  async logout(){try{localStorage.removeItem(AUTH_SESSION)}catch(e){}ME=null},
+  expired:function(){return !!ME&&!sessionUser()},
+  async list(){need("users");return users().map(pub)},
+  async create(o){need("users");
+    o={username:normUser(o.username),nome:String(o.nome||"").trim(),perfil:o.perfil,posto:o.posto,senha:o.senha||tempPw()};
+    var L=users();validar(o,L);var u=await mkUser(o,true);L.push(u);saveUsers(L);return{user:pub(u),senha:o.senha}},
+  async setActive(id,on){need("users");var L=users(),u=find(L,id);if(!u)throw new Error("Utilizador não encontrado.");
+    if(!on){
+      if(ME&&u.id==ME.id)throw new Error("Não pode desactivar a sua própria conta.");
+      if(u.perfil=="admin"&&!L.some(function(x){return x.id!=id&&x.perfil=="admin"&&x.ativo!==false}))throw new Error("Tem de existir pelo menos um administrador activo.")}
+    u.ativo=!!on;saveUsers(L)},
+  async resetPassword(id){need("users");var L=users(),u=find(L,id);if(!u)throw new Error("Utilizador não encontrado.");
+    var pw=tempPw(),salt=rnd(16);u.salt=b64(salt);u.iter=PBKDF2_ITER;u.hash=await pbkdf2(pw,salt,u.iter);u.must_change=true;saveUsers(L);return pw},
+  async changePassword(atual,nova){
+    if(!ME)throw new Error("Sem sessão.");var L=users(),u=find(L,ME.id);
+    if(!eq(await pbkdf2(atual||"",unb64(u.salt),u.iter),u.hash))throw new Error("A senha actual está incorrecta.");
+    checkPw(nova);if(nova===atual)throw new Error("A nova senha deve ser diferente da actual.");
+    var salt=rnd(16);u.salt=b64(salt);u.iter=PBKDF2_ITER;u.hash=await pbkdf2(nova,salt,u.iter);u.must_change=false;saveUsers(L);ME=pub(u)}
+};
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — som, vibração e notificações do navegador */
+var AC=null,snd=false;
+function unlock(askNotif){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();snd=true;$("snd").textContent="🔔 Som activo";$("snd").className="on";
+  if(askNotif===true&&window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(e){}}
+function tone(f,t,d){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03)}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function ring(){vib([300,120,300,120,300]);if(!snd)return;var t=AC.currentTime;for(var i=0;i<8;i++)tone(i%2?660:880,t+i*.17,.15)}
+function beep(){vib([150]);if(!snd)return;var t=AC.currentTime;tone(1000,t,.12);tone(1320,t+.18,.16)}
+function bnot(m){try{if(window.Notification&&Notification.permission=="granted")new Notification(APP,{body:m})}catch(e){}}
+/* O primeiro toque na página só desbloqueia o áudio; o pedido de permissão de notificações
+   só aparece quando a pessoa carrega em "Activar som". */
+document.addEventListener("pointerdown",function(){if(!snd)unlock(false)},{once:true});
+$("snd").onclick=function(){unlock(true)};
+var ringT=null;
+function updRing(){var p=pend().length;if(p&&!ringT){ring();ringT=setInterval(ring,4000)}else if(!p&&ringT){clearInterval(ringT);ringT=null}}
+function pend(){return R==CCO?[]:vals("alerts").filter(function(a){return a.tipo=="avanco"&&a.para==R&&!a.ack&&a.req})}
+function onAlert(a){if(!ME)return;if(R==CCO){beep();toast("🔔 "+a.msg);bnot(a.msg)}else if(a.para==R&&a.req){toast("📞 "+a.msg);bnot(a.msg);ring()}}
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — camada de dados: db partilhada (runtime Claude) ou localStorage */
+function put(c,o){S[c][o.id]=o;lsSave();
+  if(DB)DB.collection(c).doc(o.id).set(o).catch(function(){warn("Erro ao gravar")});
+  render()}
+function del(c,id){delete S[c][id];lsSave();
+  if(DB)DB.collection(c).doc(id).delete().catch(function(){});
+  render()}
+/* Cria um alerta. Em modo local não há outros aparelhos, por isso o aviso toca aqui (útil para testar);
+   em modo partilhado os outros aparelhos recebem-no por onSnapshot. */
+function alerta(tipo,msg,para,ref,req){
+  var o={id:uid("al"),tipo:tipo,msg:msg,para:para||"",ref:ref||"",req:!!req,ts:Date.now(),by:CID,u:ME?ME.nome:"",ack:false};
+  put("alerts",o);if(!DB)onAlert(o);prune()}
+/* Mantém só os MAX_ALERTS alertas mais recentes (antes a colecção crescia sem limite). */
+function prune(){var L=vals("alerts");if(L.length<=MAX_ALERTS)return;
+  L.sort(function(a,b){return a.ts-b.ts}).slice(0,L.length-MAX_ALERTS).forEach(function(a){del("alerts",a.id)})}
+function sub(c){DB.collection(c).onSnapshot(function(s){var m={};
+  s.docs.forEach(function(d){var x=d.data();if(x&&x.id)m[x.id]=x});S[c]=m;
+  /* só avisa por alertas novos de outros aparelhos e recentes (evita repetir histórico ao reabrir) */
+  if(c=="alerts"&&rd[c])s.docChanges().forEach(function(ch){if(ch.type=="added"){var a=ch.doc.data();if(a&&a.by!==CID&&a.ts>START-30000)onAlert(a)}});
+  rd[c]=true;setStatus();render()},function(){warn("Ligação partilhada interrompida")})}
+try{var s0=localStorage.getItem(KEY);if(s0)S=JSON.parse(s0);["trains","requests","crossings","alerts"].forEach(function(k){if(!S[k]||typeof S[k]!="object")S[k]={}})}catch(e){}
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — apresentação / renderização.
+   Tudo o que vem dos dados passa por esc(); os botões usam data-a / data-id (ver main.js). */
+var CLS={Autorizado:"g",Recusado:"r",Pendente:"y",Previsto:"y",Realizado:"g"};
+function btn(cls,act,id,label,extra){return '<button class="btn sm '+cls+'" data-a="'+act+'" data-id="'+esc(id)+'"'+(extra||"")+'>'+label+'</button>'}
+function btnDel(act,id){var on=armed(act+":"+id);return btn(on?"no":"s",act,id,on?"Confirmar remoção?":"Remover")}
+function est(t){return t.cr?["Chegou","g"]:t.pr?["Em marcha","b"]:["Programado","y"]}
+function atraso(p,r){if(!p||!r)return "";var m=Math.round((new Date(r)-new Date(p))/6e4);if(isNaN(m))return "";return m>0?'<span class="r"> · atraso '+m+' min</span>':m<0?'<span class="g"> · adiantado '+(-m)+' min</span>':'<span class="g"> · pontual</span>'}
+function trem(t,x){var e=est(t);return '<div class="it"><div class="h"><div><span class="route">'+esc(t.id)+' · '+esc(t.o)+' → '+esc(t.d)+'</span><small>'+esc(t.t)+'</small></div><span class="tag '+e[1]+'">'+e[0]+'</span></div><small>Partida: prev. '+fmt(t.pp)+' · real '+fmt(t.pr)+atraso(t.pp,t.pr)+'</small><small>Chegada: prev. '+fmt(t.cp)+' · real '+fmt(t.cr)+atraso(t.cp,t.cr)+'</small>'+(x||"")+'</div>'}
+function av(a){var b="";
+  if(a.e=="Pendente"&&can("decide",a))b='<div class="acts">'+btn("ok","decide",a.id,"Autorizar",' data-v="Autorizado"')+btn("no","decide",a.id,"Recusar",' data-v="Recusado"')+'</div>';
+  return '<div class="it"><div class="h"><div><span class="route">'+esc(a.n)+' · '+esc(a.tr)+'</span><small>'+esc(a.f)+' → '+esc(a.p)+' · '+fmt(a.h)+'</small><small>Pedido a: Estação de '+esc(a.r)+(a.u?' · feito por '+esc(a.u):'')+'</small>'+(a.dec?'<small>Decidido por '+esc(a.dec)+'</small>':'')+(a.o?'<small>Obs.: '+esc(a.o)+'</small>':"")+'</div><span class="tag '+(CLS[a.e]||"y")+'">'+esc(a.e)+'</span></div>'+b+'</div>'}
+function cz(c){var pa=c.pr=="A"?c.a:c.b,es=c.pr=="A"?c.b:c.a;
+  return '<div class="it"><div class="h"><div><span class="route">'+esc(c.a)+' ✕ '+esc(c.b)+'</span><small>'+esc(c.e)+' · '+fmt(c.h)+'</small><small>'+esc(pa)+' passa · '+esc(es)+' aguarda no desvio</small></div><span class="tag '+(CLS[c.s]||"y")+'">'+esc(c.s)+'</span></div>'+(c.s=="Previsto"&&(can("cruz")||can("delCruz"))?'<div class="acts">'+(can("cruz")?btn("ok","cruz",c.id,"Marcar realizado"):"")+(can("delCruz")?btnDel("delC",c.id):"")+'</div>':'')+'</div>'}
+var ICO={avanco:"📨",cruzamento:"✕",partida:"🚆",chegada:"🏁"};
+function lalert(){var L=vals("alerts").filter(function(a){return R==CCO||a.para==R}).sort(function(a,b){return b.ts-a.ts}).slice(0,60);
+  $("alh").textContent=R==CCO?"Alertas do Centro de Controlo Operacional":"Alertas · Estação de "+R;
+  $("lal").innerHTML=L.length?L.map(function(a){return '<div class="it"><div class="h"><div><span class="route">'+(ICO[a.tipo]||"•")+' '+esc(a.msg)+'</span><small>'+new Date(a.ts).toLocaleString("pt-PT")+(a.u?' · por '+esc(a.u):'')+'</small></div>'+(a.req&&!a.ack?'<span class="tag y">Por atender</span>':'')+'</div></div>'}).join(""):'<p class="empty">Sem alertas.</p>'}
+function render(){
+  if(!ME)return;
+  $("ft").style.display=can("addTrain")?"":"none";$("fc").style.display=can("addCruz")?"":"none";refreshUsers();
+  var T=vals("trains"),A=vals("requests").sort(function(a,b){return b.ts-a.ts}),C=vals("crossings"),run=T.filter(function(t){return t.pr&&!t.cr}),pen=A.filter(function(a){return a.e=="Pendente"}),pc=C.filter(function(c){return c.s=="Previsto"});
+  $("kp").innerHTML=[["Comboios registados",T.length],["Em marcha",run.length],["Avanços pendentes",pen.length],["Cruzamentos previstos",pc.length]].map(function(k){return '<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("");
+  $("mar").innerHTML=run.length?run.map(function(t){return trem(t)}).join(""):'<p class="empty">Nenhum comboio em marcha.</p>';
+  $("pen").innerHTML=pen.length?pen.map(av).join(""):'<p class="empty">Sem pedidos pendentes.</p>';
+  $("prx").innerHTML=pc.length?pc.map(cz).join(""):'<p class="empty">Sem cruzamentos previstos.</p>';
+  $("lt").innerHTML=T.length?T.map(function(t){var a="";
+    if(!t.pr&&can("reg",t,"pr"))a=btn("ok","reg",t.id,"Registar partida",' data-k="pr"');
+    else if(t.pr&&!t.cr&&can("reg",t,"cr"))a=btn("ok","reg",t.id,"Registar chegada",' data-k="cr"');
+    a+=can("delTrain")?btnDel("delT",t.id):"";
+    return trem(t,a?'<div class="acts">'+a+'</div>':"")}).join(""):'<p class="empty">Sem comboios registados.</p>';
+  $("la").innerHTML=A.length?A.map(av).join(""):'<p class="empty">Sem pedidos.</p>';
+  $("lc").innerHTML=C.length?C.map(cz).join(""):'<p class="empty">Sem cruzamentos.</p>';
+  var P=pend();$("bn").innerHTML=P.map(function(a){var r=S.requests[a.ref];if(!r)return "";
+    return '<div class="card"><b>📞 Pedido de avanço '+esc(r.n)+'</b><small style="display:block;color:var(--mut)">Comboio '+esc(r.tr)+' · '+esc(r.f)+' → '+esc(r.p)+' · '+fmt(r.h)+'</small><div class="acts">'+btn("ok","decide",r.id,"Autorizar",' data-v="Autorizado"')+btn("no","decide",r.id,"Recusar",' data-v="Recusado"')+btn("s","ack",a.id,"Atender")+'</div></div>'}).join("");
+  var seen=+(lsGet("rl_seen")||0),un=R==CCO?vals("alerts").filter(function(a){return a.ts>seen}).length:0;
+  $("bdg").innerHTML=un?'<span class="bd">'+un+'</span>':"";
+  lalert();updRing();
+  /* só refaz as listas de comboios se mudarem (senão fecha o menu que a pessoa tem aberto) */
+  var opts=T.map(function(t){return "<option>"+esc(t.id)+"</option>"}).join("");
+  document.querySelectorAll(".tl").forEach(function(s){if(s.dataset.o===opts)return;var v=s.value;s.innerHTML=opts;s.dataset.o=opts;if(v)s.value=v});
+}
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — acções de negócio (comboios, avanços, cruzamentos, alertas) */
+function ack(id){var a=S.alerts[id];if(a&&can("ack",a)){a.ack=true;put("alerts",a)}}
+function reg(id,k){var t=S.trains[id];if(!t||t[k])return;if(!can("reg",t,k))return warn(NOPERM);t[k]=nowLocal();put("trains",t);
+  var h=new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
+  if(k=="pr")alerta("partida","Comboio "+id+" partiu de "+t.o+" às "+h,"",id);else alerta("chegada","Comboio "+id+" chegou a "+t.d+" às "+h,"",id)}
+function delT(id){if(!can("delTrain"))return warn(NOPERM);del("trains",id)}
+function delC(id){if(!can("delCruz"))return warn(NOPERM);del("crossings",id)}
+function decide(id,e){var a=S.requests[id];if(!a)return;
+  if(!can("decide",a))return warn(NOPERM);
+  if(a.e!=="Pendente"){warn("Este pedido já foi "+a.e.toLowerCase()+".");return}
+  a.e=e;a.dec=ME.nome;put("requests",a);
+  vals("alerts").forEach(function(x){if(x.ref==id&&x.req&&!x.ack){x.ack=true;put("alerts",x)}});
+  alerta("avanco","Avanço "+a.n+" ("+a.tr+") "+e.toLowerCase()+" pela Estação de "+a.r,"",id)}
+function cruz(id){var c=S.crossings[id];if(!c)return;if(!can("cruz"))return warn(NOPERM);c.s="Realizado";put("crossings",c);alerta("cruzamento","Cruzamento "+c.a+" ✕ "+c.b+" realizado em "+c.e,"",id)}
+
+/* --- formulários (com validação; as mensagens aparecem no aviso do fundo do ecrã) --- */
+function addTrain(){
+  if(!can("addTrain"))return warn(NOPERM);
+  var id=$("tn").value.trim().replace(/[^A-Za-z0-9_.-]/g,"-"),pp=$("tp").value,cp=$("tc").value,o=$("to").value,d=$("td").value;
+  if(!id||!pp||!cp)return warn("Preencha o n.º e os horários previstos.");
+  if(S.trains[id])return warn("Já existe um comboio com o n.º "+id+".");
+  if(o===d)return warn("Origem e destino devem ser diferentes.");
+  if(cp<=pp)return warn("A chegada prevista deve ser posterior à partida.");
+  put("trains",{id:id,t:$("tt").value,o:o,d:d,pp:pp,pr:"",cp:cp,cr:""});
+  $("tn").value="";$("nt").open=false;toast("Comboio "+id+" registado.")}
+function addAvanco(){
+  if(!can("addAvanco"))return warn(NOPERM);
+  if(!$("at").value)return warn("Registe primeiro um comboio.");
+  if(!$("ah").value)return warn("Indique a hora pretendida.");
+  if($("af").value==$("ap").value)return warn("As estações devem ser diferentes.");
+  var id=uid("av"),n="AV-"+id.slice(-4).toUpperCase(),a={id:id,n:n,tr:$("at").value,f:$("af").value,p:$("ap").value,r:$("ar").value,h:$("ah").value,e:"Pendente",o:$("ao").value,u:ME.nome,ts:Date.now()};
+  put("requests",a);$("ao").value="";
+  alerta("avanco","Pedido de avanço "+n+": comboio "+a.tr+" de "+a.f+" para "+a.p+" — pedido à Estação de "+a.r,a.r,id,true)}
+function addCruz(){
+  if(!can("addCruz"))return warn(NOPERM);
+  if(!$("ca").value||!$("cb").value)return warn("Registe primeiro dois comboios.");
+  if($("ca").value==$("cb").value)return warn("Escolha dois comboios diferentes.");
+  if(!$("ch").value)return warn("Indique a hora.");
+  var c={id:uid("cz"),a:$("ca").value,b:$("cb").value,e:$("ce").value,h:$("ch").value,pr:$("cp").value,s:"Previsto"};
+  put("crossings",c);alerta("cruzamento","Cruzamento previsto: "+c.a+" ✕ "+c.b+" em "+c.e+" às "+fmt(c.h),"",c.id)}
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — ecrãs de autenticação e gestão de utilizadores */
+var TEMP=null,BUSY=false;
+function authBox(h){$("authbox").innerHTML=h;$("auth").style.display="flex";document.body.classList.add("locked")}
+function authHide(){$("auth").style.display="none";document.body.classList.remove("locked")}
+function aerr(m){var e=$("aerr");if(e)e.textContent=m||""}
+function onEnter(ids,fn){ids.forEach(function(i){$(i).onkeydown=function(e){if(e.key=="Enter"){e.preventDefault();fn()}}})}
+function run(btnId,fn){if(BUSY)return;BUSY=true;var b=$(btnId);if(b)b.disabled=true;aerr("");
+  Promise.resolve().then(fn).catch(function(e){aerr(e&&e.message||"Erro inesperado.")}).then(function(){BUSY=false;if(b)b.disabled=false})}
+function field(id,label,type,ac){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||"text")+'" autocomplete="'+(ac||"off")+'" autocapitalize="none" spellcheck="false">'}
+
+function showSetup(){
+  authBox('<h2>Criar administrador</h2><p class="empty">Primeira utilização: crie a conta de administrador. Depois poderá criar as contas do CCO e das estações.</p>'+
+    field("su","Utilizador","text","username")+field("sn","Nome completo","text","name")+field("sp","Senha (mínimo "+PW_MIN+" caracteres)","password","new-password")+field("sp2","Repetir senha","password","new-password")+
+    '<p id="aerr" class="r" role="alert"></p><p><button class="btn" id="sgo">Criar e entrar</button></p>');
+  var go=function(){run("sgo",async function(){
+    if($("sp").value!==$("sp2").value)throw new Error("As senhas não coincidem.");
+    await Auth.setup({username:$("su").value,nome:$("sn").value,senha:$("sp").value});gate()})};
+  $("sgo").onclick=go;onEnter(["su","sn","sp","sp2"],go);$("su").focus()}
+
+function showLogin(msg){
+  authBox('<h2>Entrar</h2>'+field("lu","Utilizador","text","username")+field("lp","Senha","password","current-password")+
+    '<p id="aerr" class="r" role="alert">'+esc(msg||"")+'</p><p><button class="btn" id="lgo">Entrar</button></p>');
+  var go=function(){run("lgo",async function(){await Auth.login($("lu").value,$("lp").value);gate()})};
+  $("lgo").onclick=go;onEnter(["lu","lp"],go);$("lu").focus()}
+
+function showChange(forced){
+  authBox('<h2>'+(forced?"Defina uma nova senha":"Alterar senha")+'</h2>'+(forced?'<p class="empty">A sua senha é temporária. Escolha uma senha pessoal para continuar.</p>':'')+
+    field("cp0","Senha actual","password","current-password")+field("cp1","Nova senha (mínimo "+PW_MIN+" caracteres)","password","new-password")+field("cp2","Repetir nova senha","password","new-password")+
+    '<p id="aerr" class="r" role="alert"></p><div class="acts"><button class="btn" id="cgo">Guardar</button>'+(forced?'':'<button class="btn s" id="cno">Cancelar</button>')+'</div>');
+  var go=function(){run("cgo",async function(){
+    if($("cp1").value!==$("cp2").value)throw new Error("As senhas novas não coincidem.");
+    await Auth.changePassword($("cp0").value,$("cp1").value);gate();toast("Senha alterada.")})};
+  $("cgo").onclick=go;onEnter(["cp0","cp1","cp2"],go);if(!forced)$("cno").onclick=authHide;$("cp0").focus()}
+
+/* Decide o que mostrar: configuração inicial, entrada, troca obrigatória de senha ou a aplicação. */
+async function gate(msg){
+  if(!ME){R=CCO;updRing();return (await Auth.needsSetup())?showSetup():showLogin(msg)}
+  R=ME.perfil=="estacao"?ME.posto:CCO;
+  $("who").textContent=ME.nome+" · "+(ME.perfil=="estacao"?"Estação de "+ME.posto:PERFIS[ME.perfil]);
+  $("navus").hidden=!can("users");
+  if(ME.must_change)return showChange(true);
+  authHide();TEMP=null;
+  var first=document.querySelector("nav button");if(first)first.click();
+  render()}
+
+/* --- gestão de utilizadores (só admin) --- */
+async function refreshUsers(){
+  if(!can("users"))return;
+  var L;try{L=await Auth.list()}catch(e){return}
+  $("lu_list").innerHTML=L.length?L.map(function(u){
+    var t=TEMP&&TEMP.id==u.id?'<small>Senha temporária (mostrada só agora): <b>'+esc(TEMP.pw)+'</b></small>':"";
+    return '<div class="it"><div class="h"><div><span class="route">'+esc(u.nome)+'</span><small>@'+esc(u.username)+' · '+esc(PERFIS[u.perfil]||u.perfil)+(u.posto?' de '+esc(u.posto):'')+'</small>'+(u.must_change?'<small>Tem de alterar a senha no próximo acesso</small>':'')+t+'</div><span class="tag '+(u.ativo?"g":"r")+'">'+(u.ativo?"Activo":"Inactivo")+'</span></div><div class="acts">'+
+      btn("s","uReset",u.id,"Repor senha")+(u.id==ME.id?"":btn(u.ativo?"no":"ok","uToggle",u.id,u.ativo?"Desactivar":"Activar",' data-v="'+(u.ativo?0:1)+'"'))+'</div></div>'}).join(""):'<p class="empty">Sem utilizadores.</p>'}
+async function addUser(){
+  try{
+    var r=await Auth.create({username:$("uu").value,nome:$("un").value,perfil:$("up").value,posto:$("ue").value,senha:$("uw").value});
+    TEMP={id:r.user.id,pw:r.senha};setTimeout(function(){TEMP=null;refreshUsers()},120000);
+    ["uu","un","uw"].forEach(function(i){$(i).value=""});toast("Utilizador criado. Copie a senha temporária da lista.");refreshUsers()
+  }catch(e){warn(e.message)}}
+async function resetPw(id){try{TEMP={id:id,pw:await Auth.resetPassword(id)};setTimeout(function(){TEMP=null;refreshUsers()},120000);refreshUsers()}catch(e){warn(e.message)}}
+async function toggleUser(id,on){try{await Auth.setActive(id,on);refreshUsers()}catch(e){warn(e.message)}}
+
+/* Sessão expirada ou alterada noutro separador */
+setInterval(function(){if(ME&&Auth.expired()){ME=null;gate("Sessão expirada. Entre de novo.")}},30000);
+window.addEventListener("storage",function(e){if(e.key==AUTH_SESSION||e.key==AUTH_USERS)Auth.init().then(function(){gate()})});
+
+</script>
+<script>
+/* LAR TRACK (Rail Link) — arranque e ligação dos eventos */
+function setStatus(){
+  var t=(!USE_SHARED||CHECKED)&&!DB?"○ Modo local · dados guardados só neste aparelho (localStorage)":!CHECKED?"○ A verificar dados partilhados… (entretanto, modo local)":!DB?"○ Modo local · só neste aparelho":
+    (rd.trains&&rd.requests&&rd.crossings&&rd.alerts)?"● Ligado · dados partilhados em tempo real":"● Ligado · a sincronizar…";
+  $("stt").textContent=t}
+document.querySelectorAll(".st").forEach(function(s){s.innerHTML=EST.map(function(e){return "<option>"+e+"</option>"}).join("")});
+$("ap").value="Ganda";$("ar").value="Ganda";$("ap").onchange=function(){$("ar").value=this.value};
+$("up").onchange=function(){$("uew").hidden=this.value!="estacao"};$("addU").onclick=addUser;
+$("out").onclick=function(){Auth.logout().then(function(){gate()})};$("pw").onclick=function(){showChange(false)};
+$("addT").onclick=addTrain;$("addA").onclick=addAvanco;$("addC").onclick=addCruz;
+/* Um só ouvinte para todos os botões das listas (em vez de onclick="..." dentro de strings HTML) */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a,id=b.dataset.id;
+  if(a=="decide")decide(id,b.dataset.v);else if(a=="reg")reg(id,b.dataset.k);else if(a=="cruz")cruz(id);else if(a=="ack")ack(id);else if(a=="uReset")resetPw(id);else if(a=="uToggle")toggleUser(id,b.dataset.v=="1");
+  else if(a=="delT"||a=="delC")confirmar(a+":"+id,function(){(a=="delT"?delT:delC)(id)})});
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){document.querySelectorAll("nav button,.sec").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$(b.dataset.t).classList.add("on");if(b.dataset.t=="al"){lsSet("rl_seen",Date.now());render()}if(b.dataset.t=="us")refreshUsers();}});
+
+setStatus();
+Auth.init().then(function(){gate()}).catch(function(){showLogin()});
+/* claude.use("db") pode demorar ou devolver null: a página já funciona em modo local entretanto. */
+(async function(){try{if(USE_SHARED&&typeof claude!="undefined"){var db=await claude.use("db");if(db){DB=db;S={trains:{},requests:{},crossings:{},alerts:{}};["trains","requests","crossings","alerts"].forEach(sub)}}}catch(e){}
+CHECKED=true;setStatus();render()})();
+
+</script>
+</body>
+</html>

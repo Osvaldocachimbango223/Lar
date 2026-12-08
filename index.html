@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rail Link – Corredor do Lobito</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<noscript>Esta aplicação precisa de JavaScript activo.</noscript>
+<div id="auth" class="auth" role="dialog" aria-modal="true" aria-label="Autenticação"><div class="card" id="authbox"></div></div>
+<header><h1>RAIL <span>LINK</span></h1><p>Gestão de operações ferroviárias · Corredor do Lobito</p>
+<div class="hb"><span id="who"></span><button id="snd">🔕 Activar som</button><button id="pw">Senha</button><button id="out">Sair</button></div>
+<small class="st2" id="stt"></small></header>
+<nav>
+<button data-t="pn" class="on">Painel</button>
+<button data-t="tr">Comboios</button>
+<button data-t="av">Avanço</button>
+<button data-t="cz">Cruzamentos</button>
+<button data-t="al">Alertas<span id="bdg"></span></button>
+<button data-t="us" id="navus" hidden>Utilizadores</button>
+</nav>
+<main>
+<div id="bn" aria-live="assertive"></div>
+<section id="pn" class="sec on">
+<div class="grid" id="kp"></div>
+<div class="card" style="margin-top:12px"><h2>Comboios em marcha</h2><div id="mar"></div></div>
+<div class="card"><h2>Pedidos de avanço pendentes</h2><div id="pen"></div></div>
+<div class="card"><h2>Próximos cruzamentos</h2><div id="prx"></div></div>
+</section>
+<section id="tr" class="sec">
+<div class="card" id="ft"><details id="nt"><summary>+ Novo comboio</summary>
+<label for="tn">N.º do comboio</label><input id="tn" placeholder="Ex.: M-102">
+<div class="row"><div><label for="tt">Tipo</label><select id="tt"><option>Minério</option><option>Carga geral</option><option>Contentores</option><option>Passageiros</option></select></div><div></div></div>
+<div class="row"><div><label for="to">Origem</label><select class="st" id="to"></select></div><div><label for="td">Destino</label><select class="st" id="td"></select></div></div>
+<div class="row"><div><label for="tp">Partida prevista</label><input type="datetime-local" id="tp"></div><div><label for="tc">Chegada prevista</label><input type="datetime-local" id="tc"></div></div>
+<p><button class="btn" id="addT">Registar comboio</button></p></details></div>
+<div class="card"><h2>Horários de partida e chegada</h2><div id="lt"></div></div>
+</section>
+<section id="av" class="sec">
+<div class="card"><h2>Novo pedido de avanço</h2>
+<label for="at">Comboio</label><select class="tl" id="at"></select>
+<div class="row"><div><label for="af">Da estação</label><select class="st" id="af"></select></div><div><label for="ap">Para a estação</label><select class="st" id="ap"></select></div></div>
+<label for="ar">Estação a quem se pede o avanço (recebe o toque)</label><select class="st" id="ar"></select>
+<label for="ah">Hora pretendida</label><input type="datetime-local" id="ah">
+<label for="ao">Observações</label><input id="ao" placeholder="Opcional">
+<p><button class="btn" id="addA">Enviar pedido</button></p></div>
+<div class="card"><h2>Pedidos</h2><div id="la"></div></div>
+</section>
+<section id="cz" class="sec">
+<div class="card" id="fc"><h2>Novo cruzamento</h2>
+<div class="row"><div><label for="ca">Comboio A</label><select class="tl" id="ca"></select></div><div><label for="cb">Comboio B</label><select class="tl" id="cb"></select></div></div>
+<div class="row"><div><label for="ce">Estação / desvio</label><select class="st" id="ce"></select></div><div><label for="ch">Hora prevista</label><input type="datetime-local" id="ch"></div></div>
+<label for="cp">Comboio com prioridade (passa primeiro)</label><select id="cp"><option value="A">Comboio A</option><option value="B">Comboio B</option></select>
+<p><button class="btn" id="addC">Registar cruzamento</button></p></div>
+<div class="card"><h2>Cruzamentos</h2><div id="lc"></div></div>
+</section>
+<section id="al" class="sec"><div class="card"><h2 id="alh">Alertas</h2><div id="lal"></div></div></section>
+<section id="us" class="sec">
+<div class="card"><h2>Novo utilizador</h2>
+<label for="uu">Utilizador</label><input id="uu" autocomplete="off" autocapitalize="none" placeholder="Ex.: ganda.chefe">
+<label for="un">Nome completo</label><input id="un" autocomplete="off">
+<div class="row"><div><label for="up">Perfil</label><select id="up"><option value="estacao">Estação</option><option value="cco">CCO</option><option value="admin">Administrador</option></select></div><div id="uew"><label for="ue">Estação</label><select class="st" id="ue"></select></div></div>
+<label for="uw">Senha temporária (vazio = gerar automaticamente)</label><input id="uw" autocomplete="off">
+<p><button class="btn" id="addU">Criar utilizador</button></p></div>
+<div class="card"><h2>Utilizadores</h2><div id="lu_list"></div></div>
+</section>
+</main>
+<div id="ts" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/views.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/authui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
